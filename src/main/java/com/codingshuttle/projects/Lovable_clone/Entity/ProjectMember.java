@@ -1,0 +1,18 @@
+package com.codingshuttle.projects.Lovable_clone.Entity;
+
+import com.codingshuttle.projects.Lovable_clone.Enums.ProjectRole;
+
+import java.time.Instant;
+
+public class ProjectMember {
+
+    ProjectMemberId id;
+    Project project;
+    User user;
+
+    ProjectRole projectRole;
+
+    Instant invitedAt;
+    Instant acceptedAt;
+
+}
