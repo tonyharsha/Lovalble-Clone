@@ -4,6 +4,7 @@ import com.codingshuttle.projects.Lovable_clone.Entity.ProjectMember;
 import com.codingshuttle.projects.Lovable_clone.Service.ProjectMemberService;
 import com.codingshuttle.projects.Lovable_clone.dto.member.InviteMemberRequest;
 import com.codingshuttle.projects.Lovable_clone.dto.member.MemberResponse;
+import com.codingshuttle.projects.Lovable_clone.dto.member.UpdateMemberRoleRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +20,7 @@ public class ProjectMemberController {
     private final ProjectMemberService projectMemberService;
 
     @GetMapping
-    public ResponseEntity<List<ProjectMember>> getProjectMembers(@PathVariable Long projectId){
+    public ResponseEntity<List<MemberResponse>> getProjectMembers(@PathVariable Long projectId){
         Long userId=1L;
         return ResponseEntity.ok(projectMemberService.getProjectMembers(projectId,userId));
     }
@@ -34,7 +35,7 @@ public class ProjectMemberController {
 
     @PatchMapping("/{memberId}")
     public ResponseEntity<MemberResponse> updateMember(@PathVariable long projectId,@PathVariable long memberId,
-                                                       @RequestBody InviteMemberRequest request){
+                                                       @RequestBody UpdateMemberRoleRequest request){
         Long userId=1L;
         return ResponseEntity.ok(projectMemberService.updateMember(projectId,memberId,request,userId));
     }
