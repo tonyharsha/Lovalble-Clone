@@ -42,9 +42,10 @@ public class ProjectMemberController {
 
 
     @DeleteMapping("/{memberId}")
-    public ResponseEntity<MemberResponse> deleteMember(@PathVariable long projectId,@PathVariable long memberId){
+    public ResponseEntity<Void> deleteMember(@PathVariable long projectId,@PathVariable long memberId){
         Long userId=1L;
-        return ResponseEntity.ok(projectMemberService.deleteMember(projectId,memberId,userId));
+        projectMemberService.deleteMember(projectId,memberId,userId);
+        return ResponseEntity.notFound().build();
     }
 
 }
